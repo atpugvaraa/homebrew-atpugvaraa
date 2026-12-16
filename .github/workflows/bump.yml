@@ -1,0 +1,38 @@
+# Keeps every formula/cask at its repo's latest version (see bump.sh).
+# Runs when the tap itself changes, weekly as a safety net, on demand, or when an app
+# repo sends a `bump` repository_dispatch. The bot's own bump commit doesn't retrigger it.
+name: Bump
+
+on:
+  push:
+    branches: [main]
+    paths: ["bump.sh", "Formula/**", "Casks/**", ".github/workflows/bump.yml"]
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
+  repository_dispatch:
+    types: [bump]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./bump.sh
+      - name: Commit
+        run: |
+          git diff --quiet && { echo "Nothing to bump"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Bump: $(git diff --name-only | xargs -n1 basename | sed 's/\.rb$//' | paste -sd, -)"
+          git push
