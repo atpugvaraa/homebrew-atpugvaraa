@@ -1,8 +1,8 @@
 class CreateSwiftjsApp < Formula
   desc "Scaffolding tool for swift.js applications"
   homepage "https://github.com/atpugvaraa/create-swiftjs-app"
-  url "https://github.com/atpugvaraa/create-swiftjs-app/archive/refs/tags/v0.0.1.tar.gz"
-  sha256 "1fe0eb2d22c3707ac73d9c514451cb9012f3ac3a2b57e5b18399cb32f71cbfed"
+  url "https://github.com/atpugvaraa/create-swiftjs-app/archive/refs/tags/v0.0.3.tar.gz"
+  sha256 "f84d019b3d9f467a0fe8f675fb48f58e6389a29197718ae3f1f1f7ff27d6a573"
   license "MIT"
 
   depends_on "go" => :build
