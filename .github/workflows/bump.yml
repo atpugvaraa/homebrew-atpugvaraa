@@ -1,10 +1,14 @@
 # Keeps every formula/cask at its repo's latest version (see bump.sh).
-# Runs every 6 hours, on demand, or when an app repo sends a `bump` repository_dispatch.
+# Runs when the tap itself changes, weekly as a safety net, on demand, or when an app
+# repo sends a `bump` repository_dispatch. The bot's own bump commit doesn't retrigger it.
 name: Bump
 
 on:
+  push:
+    branches: [main]
+    paths: ["bump.sh", "Formula/**", "Casks/**", ".github/workflows/bump.yml"]
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
   workflow_dispatch:
   repository_dispatch:
     types: [bump]
