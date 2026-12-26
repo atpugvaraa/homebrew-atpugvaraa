@@ -1,20 +1,20 @@
 # Template for Formula/swan.rb in atpugvaraa/homebrew-atpugvaraa.
-# The release workflow fills in 0.2.0, c646d27560dc48f0ba99738ad1b71f334f60f6847946dff5ffa3e816ac2ce156 and 455b12b815083b11ec7e1d935ae487bda3bcfd764c1bbadab88e75b451d2e361 and pushes it there.
+# The release workflow fills in 0.3.0, ce655830401ca7b5927a637cdc1321b4cd01d3ba595f74ffb42dea5dbb4017af and 491f3d188285cb37369056d60ef2473e71bc6d2d0aa84be30536fc1126ed8e19 and pushes it there.
 class Swan < Formula
   desc "swift android: build, package and run Swift for Android"
   homepage "https://github.com/atpugvaraa/swan"
-  version "0.2.0"
+  version "0.3.0"
   license "MIT"
 
   on_macos do
-    url "https://github.com/atpugvaraa/swan/releases/download/v0.2.0/swan-macos-universal.tar.gz"
-    sha256 "c646d27560dc48f0ba99738ad1b71f334f60f6847946dff5ffa3e816ac2ce156"
+    url "https://github.com/atpugvaraa/swan/releases/download/v0.3.0/swan-macos-universal.tar.gz"
+    sha256 "ce655830401ca7b5927a637cdc1321b4cd01d3ba595f74ffb42dea5dbb4017af"
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/atpugvaraa/swan/releases/download/v0.2.0/swan-linux-x86_64.tar.gz"
-      sha256 "455b12b815083b11ec7e1d935ae487bda3bcfd764c1bbadab88e75b451d2e361"
+      url "https://github.com/atpugvaraa/swan/releases/download/v0.3.0/swan-linux-x86_64.tar.gz"
+      sha256 "491f3d188285cb37369056d60ef2473e71bc6d2d0aa84be30536fc1126ed8e19"
     end
   end
 
